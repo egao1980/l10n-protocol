@@ -1,7 +1,7 @@
 (defsystem "l10n-protocol"
   :version "0.1.0"
   :description "CLOS l10n protocol for cl-stack (collation, number/date/currency/list formatting)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ()
 
