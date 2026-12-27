@@ -25,6 +25,8 @@ Lispy **CLOS** localization for [cl-stack](https://github.com/egao1980/cl-stack)
 (stack-l10n:locale-downcase "I" :locale "tr")  ; → "ı"
 ```
 
+Times (`format-date`, `format-time`, `format-datetime`, the result of `parse-date`) are Unix seconds. For a universal time subtract 2208988800.
+
 Tracks [cl-stack#151](https://github.com/egao1980/cl-stack/issues/151).
 
 ## License

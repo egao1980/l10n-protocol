@@ -6,13 +6,17 @@
 (defgeneric backend-format-number (backend value &key locale style skeleton options))
 (defgeneric backend-format-percent (backend value &key locale skeleton options))
 (defgeneric backend-format-currency (backend value currency &key locale skeleton options))
-(defgeneric backend-format-date (backend value &key locale style skeleton options))
-(defgeneric backend-format-time (backend value &key locale style skeleton options))
-(defgeneric backend-format-datetime (backend value &key locale date-style time-style skeleton options))
+(defgeneric backend-format-date (backend value &key locale style skeleton options)
+  (:documentation "FORMAT-DATE's work. VALUE is Unix time in seconds."))
+(defgeneric backend-format-time (backend value &key locale style skeleton options)
+  (:documentation "FORMAT-TIME's work. VALUE is Unix time in seconds."))
+(defgeneric backend-format-datetime (backend value &key locale date-style time-style skeleton options)
+  (:documentation "FORMAT-DATETIME's work. VALUE is Unix time in seconds."))
 (defgeneric backend-format-relative-time (backend value unit &key locale numeric options))
 (defgeneric backend-format-list (backend items &key locale type width options))
 (defgeneric backend-parse-number (backend string &key locale style options))
-(defgeneric backend-parse-date (backend string &key locale style skeleton options))
+(defgeneric backend-parse-date (backend string &key locale style skeleton options)
+  (:documentation "PARSE-DATE's work. Returns Unix time in seconds."))
 
 (defun format-number (value &key locale style skeleton options (backend *l10n-backend*))
   (backend-format-number
@@ -30,17 +34,23 @@
    value currency :locale locale :skeleton skeleton :options options))
 
 (defun format-date (value &key locale style skeleton options (backend *l10n-backend*))
+  "The date of VALUE as text for LOCALE. VALUE is Unix time in seconds (a real; 0 is
+1970-01-01 UTC), never milliseconds and not a universal time: subtract 2208988800
+from one."
   (backend-format-date
    (require-capability :date (ensure-l10n-backend backend))
    value :locale locale :style style :skeleton skeleton :options options))
 
 (defun format-time (value &key locale style skeleton options (backend *l10n-backend*))
+  "The time of day of VALUE, Unix time in seconds as in FORMAT-DATE, as text for LOCALE."
   (backend-format-time
    (require-capability :date (ensure-l10n-backend backend))
    value :locale locale :style style :skeleton skeleton :options options))
 
 (defun format-datetime (value &key locale date-style time-style skeleton options
                           (backend *l10n-backend*))
+  "The date and time of VALUE, Unix time in seconds as in FORMAT-DATE, as text for
+LOCALE."
   (backend-format-datetime
    (require-capability :date (ensure-l10n-backend backend))
    value :locale locale :date-style date-style :time-style time-style
@@ -66,6 +76,7 @@
    (string string) :locale locale :style style :options options))
 
 (defun parse-date (string &key locale style skeleton options (backend *l10n-backend*))
+  "The Unix time in seconds that STRING, a date as LOCALE writes it, stands for."
   (backend-parse-date
    (require-capability :date (ensure-l10n-backend backend))
    (string string) :locale locale :style style :skeleton skeleton :options options))
